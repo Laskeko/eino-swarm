@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { defaultFilter } from "cmdk"
 import { Languages, Code2, MessageSquare, MessageSquarePlus, PanelLeft, Search, Settings, SquareTerminal, SunMoon, UnfoldHorizontal } from "lucide-react"
 
@@ -58,6 +58,7 @@ export function Palette({
   const t = useT()
   const fofa = useApp(s => s.palette === "fofa")
   const [projectId, setProjectId] = useState<string>()
+  const destinationAfterClose = useRef<(() => void) | null>(null)
   const project = useProjects(s => projectOf(s.projects, projectId))
   const [query, setQuery] = useState("")
   const [hits, setHits] = useState<SearchHit[] | null>(null)
@@ -130,6 +131,14 @@ export function Palette({
     <CommandDialog
       open={open}
       onOpenChange={onOpenChange}
+      onCloseAutoFocus={event => {
+        // Transfer keyboard focus only after Find releases its focus trap.
+        const navigate = destinationAfterClose.current
+        if (!navigate) return
+        destinationAfterClose.current = null
+        event.preventDefault()
+        navigate()
+      }}
       filter={(value, search, keywords = []) => {
         if (hitValues.has(value)) return 1
         const needle = search.trim()
@@ -238,7 +247,10 @@ export function Palette({
             <kbd className="ml-auto text-[11px] text-muted-foreground">⌘J</kbd>
           </CommandItem>
         </CommandGroup>
-        {fofa && q && <PaletteWorkspace close={() => onOpenChange(false)} onProject={setProjectId} />}
+        {fofa && q && <PaletteWorkspace onProject={setProjectId} navigate={openDestination => {
+          destinationAfterClose.current = openDestination
+          onOpenChange(false)
+        }} />}
         {conversationHits ? (
           conversationHits.length > 0 ? (
             <CommandGroup heading={t("palette.conversations")}>

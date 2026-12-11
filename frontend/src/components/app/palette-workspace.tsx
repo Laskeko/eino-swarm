@@ -11,20 +11,26 @@ import { useScheduleInboxUI } from "@/store/schedule-inbox-ui"
 import { pickDest } from "./dest-rail"
 import { ProjectHome } from "./project-home"
 
-export function PaletteWorkspace({ onProject, close }: { onProject: (id: string) => void; close: () => void }) {
+export function PaletteWorkspace({ onProject, navigate }: {
+  onProject: (id: string) => void
+  navigate: (openDestination: () => void) => void
+}) {
   const t = useT()
   const projects = useProjects(s => s.projects)
   const schedules = useApp(s => s.schedules)
   return <>
     {projects.length > 0 && <CommandGroup heading={t("nav.projects")}>
       {projects.map(p => <CommandItem key={p.id} value={`workspace:project:${p.id}`} keywords={[p.name]}
-        onSelect={() => { close(); onProject(p.id) }}>
+        onSelect={() => navigate(() => onProject(p.id))}>
         <FolderOpen /><span className="truncate">{p.name}</span>
       </CommandItem>)}
     </CommandGroup>}
     {schedules.length > 0 && <CommandGroup heading={t("schedule.inboxTitle")}>
       {schedules.map(row => <CommandItem key={row.id} value={`workspace:schedule:${row.id}`} keywords={[scheduleHeadline(row)]}
-        onSelect={() => { close(); pickDest("scheduled"); useScheduleInboxUI.getState().openEdit(row) }}>
+        onSelect={() => navigate(() => {
+          pickDest("scheduled")
+          useScheduleInboxUI.getState().showEdit(row)
+        })}>
         <CalendarClock /><span className="truncate">{scheduleHeadline(row)}</span>
       </CommandItem>)}
     </CommandGroup>}

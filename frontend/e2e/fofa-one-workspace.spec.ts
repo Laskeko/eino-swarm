@@ -62,6 +62,7 @@ test("global Find opens the matching saved schedule for editing", async ({ page,
     const edit = page.getByTestId("schedule-edit-drawer")
     await expect(edit).toBeVisible()
     await expect(edit.locator("textarea")).toHaveValue(prompt)
+    await expect(edit.getByRole("textbox", { name: "标题" })).toBeFocused()
     await page.keyboard.press("Escape")
     await expect(page.locator("main [data-schedule-overview]")).toBeVisible()
   } finally {

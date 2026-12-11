@@ -24,12 +24,14 @@ function CommandDialog({
   children,
   shouldFilter,
   filter,
+  onCloseAutoFocus,
   ...props
 }: React.ComponentProps<typeof Dialog> &
-  Pick<React.ComponentProps<typeof Command>, "shouldFilter" | "filter">) {
+  Pick<React.ComponentProps<typeof Command>, "shouldFilter" | "filter"> &
+  Pick<React.ComponentProps<typeof DialogContent>, "onCloseAutoFocus">) {
   return (
     <Dialog {...props}>
-      <DialogContent className="overflow-hidden p-0 top-[22%] translate-y-0">
+      <DialogContent onCloseAutoFocus={onCloseAutoFocus} className="overflow-hidden p-0 top-[22%] translate-y-0">
         <Command
           shouldFilter={shouldFilter}
           filter={filter}
