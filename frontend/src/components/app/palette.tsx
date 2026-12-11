@@ -17,6 +17,9 @@ import {
   shouldQuerySearch,
 } from "@/lib/thread-search"
 import type { SearchHit, Thread } from "@/lib/types"
+import { PaletteWorkspace, ProjectSearchResult } from "./palette-workspace"
+import { useApp } from "@/store/app"
+import { projectOf, useProjects } from "@/store/projects"
 import { relativeDay } from "@/lib/utils"
 import { useT } from "@/lib/use-t"
 
@@ -53,6 +56,9 @@ export function Palette({
   onOpenTerminal: () => void
 }) {
   const t = useT()
+  const fofa = useApp(s => s.palette === "fofa")
+  const [projectId, setProjectId] = useState<string>()
+  const project = useProjects(s => projectOf(s.projects, projectId))
   const [query, setQuery] = useState("")
   const [hits, setHits] = useState<SearchHit[] | null>(null)
   const [hitsFor, setHitsFor] = useState("")
@@ -119,6 +125,7 @@ export function Palette({
   const hitValues = new Set(conversationHits?.map((hit) => conversationHitValue(hit, query).trim()))
   const localTitles = new Map(threads.map((thread) => [thread.id, thread.title]))
 
+  if (project) return <ProjectSearchResult project={project} close={() => setProjectId(undefined)} />
   return (
     <CommandDialog
       open={open}
@@ -126,6 +133,7 @@ export function Palette({
       filter={(value, search, keywords = []) => {
         if (hitValues.has(value)) return 1
         const needle = search.trim()
+        if (value.startsWith("workspace:")) return Math.max(0, ...keywords.map(label => defaultFilter(label, needle)))
         const localTitle = localTitles.get(value)
         if (localTitle !== undefined) return defaultFilter(localTitle, needle)
         // Joining aliases and labels lets fuzzy matching bridge unrelated text.
@@ -138,7 +146,7 @@ export function Palette({
       <CommandInput
         value={query}
         onValueChange={setQuery}
-        placeholder={t("palette.placeholder")}
+        placeholder={t(fofa ? "workspace.search" : "palette.placeholder")}
       />
       <CommandList aria-busy={loading}>
         {loading ? (
@@ -230,6 +238,7 @@ export function Palette({
             <kbd className="ml-auto text-[11px] text-muted-foreground">⌘J</kbd>
           </CommandItem>
         </CommandGroup>
+        {fofa && q && <PaletteWorkspace close={() => onOpenChange(false)} onProject={setProjectId} />}
         {conversationHits ? (
           conversationHits.length > 0 ? (
             <CommandGroup heading={t("palette.conversations")}>

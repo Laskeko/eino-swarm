@@ -1,0 +1,130 @@
+/* FOFA One · Stitch “Obsidian & Glass”. The shared shadcn palette stores HSL
+   channels so existing controls, charts and native task panels can use alpha. */
+@font-face { font-family: "Instrument Sans"; src: url("../assets/fofa-one/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Red Hat Text"; src: url("../assets/fofa-one/red-hat-text.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Red Hat Mono"; src: url("../assets/fofa-one/red-hat-mono.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+html[data-palette=fofa] {
+  --one-ui-font: "Instrument Sans";
+  --one-display: "Red Hat Text", var(--font-sans);
+  --one-code-font: "Red Hat Mono";
+  --one-gap: 8px;
+  --one-pad: 16px;
+  --one-gutter: 24px;
+  --one-control: 12px;
+  --one-panel: 16px;
+  --one-composer: 24px;
+  --one-press: 120ms ease-out;
+  --one-enter: 240ms cubic-bezier(.2,0,0,1);
+  --one-glass: hsl(var(--card) / .82);
+  --one-seam: hsl(var(--border) / .65);
+  --one-shadow: 0 20px 50px rgb(4 12 31 / .12);
+  --one-cyan: 186.1 100% 50%; /* #00E5FF */
+  --one-cobalt: 216 100% 50%; /* #0066FF */
+  --brand-to: var(--one-cyan);
+  --brand-from: var(--one-cobalt);
+  --wb-control-radius: var(--one-control);
+  --wb-menu-radius: var(--one-panel);
+  --composer-radius: var(--one-composer);
+  --radius: 0.625rem;
+  --radius-lg: var(--one-panel);
+  --chart-6: 37.7 92.1% 50.2%;
+  --graph-task: var(--chart-1);
+  --graph-repo: var(--chart-2);
+  --graph-file: var(--chart-3);
+  --graph-account: var(--chart-4);
+  --graph-table: var(--chart-5);
+  --graph-fofa-query: var(--chart-2);
+  --graph-vuln: var(--failed);
+  --easm-root: var(--chart-1);
+  --easm-domain: var(--chart-3);
+  --easm-org: var(--chart-2);
+  --easm-cert: var(--chart-5);
+  --easm-asn: var(--chart-4);
+  --easm-icp: var(--chart-4);
+}
+
+html[data-palette=fofa]:not(.dark) {
+  --background: 250 100% 98.82%;
+  --foreground: 225 25.81% 12.16%;
+  --content-foreground: 226.67 12% 29.41%;
+  --sidebar: 218.18 100% 97.84%;
+  --sidebar-foreground: 226.67 12% 29.41%;
+  --sidebar-accent: 220 100% 94.71%;
+  --card: 0 0% 100%;
+  --popover: 0 0% 100%;
+  --muted: 231.43 100% 97.25%;
+  --muted-foreground: 219.38 15.69% 40%;
+  --secondary: 229.09 100% 95.69%;
+  --accent: 218.57 100% 94.51%;
+  --border: 228 19.61% 80%;
+  --primary: 216.28 100% 42.16%;
+  --primary-foreground: 0 0% 100%;
+  --accent-text: 209.09 100% 32.35%;
+  --link: 216.28 100% 42.16%;
+  --ring: 216 100% 50%;
+  --destructive: 1.84 44.55% 43.14%;
+  --running: 201.27 96.34% 32.16%;
+  --done: 172.44 88.15% 26.47%;
+  --ask: 33.42 100% 29.22%;
+  --failed: 344.67 59.31% 45.29%;
+  --chart-1: 200.41 98.01% 39.41%;
+  --chart-2: 216 100% 50%;
+  --chart-3: 197.84 90.24% 32.16%;
+  --chart-4: 246.29 42.86% 51.96%;
+  --chart-5: 175.42 88.06% 26.27%;
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --dropdown: var(--popover);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --input: var(--border);
+  --one-dock-fill: rgb(255 255 255 / .94);
+  --user-bubble-fill: #e8f2ff;
+  --user-bubble-edge: #bed6ef;
+  --user-bubble-ink: #172d44;
+}
+
+html[data-palette=fofa].dark {
+  --background: 222.22 77.14% 6.86%;
+  --foreground: 230 100% 96.47%;
+  --content-foreground: 225.88 100% 93.33%;
+  --sidebar: 220.91 61.11% 7.06%;
+  --sidebar-foreground: 220 35.06% 84.9%;
+  --sidebar-accent: 220.59 44.74% 14.9%;
+  --card: 217.5 61.54% 10.2%;
+  --popover: 220 64.29% 10.98%;
+  --muted: 219.38 50% 12.55%;
+  --muted-foreground: 224.44 17.42% 69.61%;
+  --secondary: 217.71 45.45% 15.1%;
+  --accent: 215.71 51.22% 16.08%;
+  --border: 222.5 22.64% 20.78%;
+  --primary: 186.12 100% 50%;
+  --primary-foreground: 222.22 77.14% 6.86%;
+  --accent-text: 190.18 88.6% 62.16%;
+  --link: 200 100% 71.18%;
+  --ring: 186.12 100% 50%;
+  --destructive: 3.03 77.78% 70%;
+  --running: 186.12 100% 50%;
+  --done: 172.46 66.01% 50.39%;
+  --ask: 39.22 89.95% 60.98%;
+  --failed: 351.3 94.52% 71.37%;
+  --chart-1: 186.12 100% 50%;
+  --chart-2: 216 100% 50%;
+  --chart-3: 198.44 93.2% 59.61%;
+  --chart-4: 234.45 89.47% 73.92%;
+  --chart-5: 172.46 66.01% 50.39%;
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --dropdown: var(--popover);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --input: var(--border);
+  --one-dock-fill: rgb(5 13 32 / .90);
+  --one-shadow: 0 20px 56px -14px rgb(0 0 0 / .68);
+  --user-bubble-fill: #122944;
+  --user-bubble-edge: #375678;
+  --user-bubble-ink: #ffffff;
+}

@@ -194,6 +194,8 @@ export function SettingsDialog({
   tRef.current = t
   const nav = useMemo(() => sections(t), [t.locale])
   const [settings, setSettings] = useState<Settings>()
+  const [loadError, setLoadError] = useState<string>()
+  const [loadAttempt, setLoadAttempt] = useState(0)
   const settingsRef = useRef(settings)
   settingsRef.current = settings
   const [accountUpdating, setAccountUpdating] = useState(false)
@@ -252,6 +254,7 @@ export function SettingsDialog({
     setQuery("")
     setSection(initialSection === "speech" ? "models" : initialSection)
     setSettings(undefined)
+    setLoadError(undefined)
     setAccountRemoteUnknown(false)
     let cancelled = false
     openEpoch.current++
@@ -273,6 +276,7 @@ export function SettingsDialog({
       })
       .catch((e) => {
         if (cancelled) return
+        setLoadError(errorMessage(e))
         toastError(errorMessage(e), {
           id: "settings:load",
           title: tRef.current("settings.loadFailed"),
@@ -280,7 +284,7 @@ export function SettingsDialog({
       })
     return () => { cancelled = true; openEpoch.current++ }
 
-  }, [open, initialSection])
+  }, [open, initialSection, loadAttempt])
 
   useEffect(() => {
     persistRef.current?.setLocale(locale)
@@ -580,7 +584,15 @@ export function SettingsDialog({
             </aside>
 
             <div className="settings-main flex min-h-0 min-w-0 flex-1 flex-col bg-background">
-              {!settings ? (
+              {loadError ? (
+                <div role="alert" className="fofa-settings-recovery">
+                  <strong>{t("settings.loadFailed")}</strong>
+                  <p>{loadError}</p>
+                  <Button type="button" variant="outline" onClick={() => setLoadAttempt(attempt => attempt + 1)}>
+                    {t("settings.reload")}
+                  </Button>
+                </div>
+              ) : !settings ? (
                 <div className="flex flex-1 items-center justify-center text-muted-foreground">
                   <Loader2 className="size-5 animate-spin" />
                 </div>
@@ -598,6 +610,12 @@ export function SettingsDialog({
                   className={settingsScrollTab}
                 >
                   <CapabilityNotice />
+                  {appearance.palette === "fofa" && <div className="fofa-setting-scope">
+                    {t(page === "personality" ? "workspace.scopeInstructions"
+                      : page === "backup" ? "workspace.scopeData"
+                      : page === "general" || page === "remote" ? "workspace.scopeDevice"
+                      : "workspace.scopeEngine")}
+                  </div>}
                   {page === "general" ? (
                     <GeneralTab
                       theme={theme}

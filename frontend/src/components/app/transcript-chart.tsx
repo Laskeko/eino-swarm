@@ -29,6 +29,7 @@ export const CHART_SERIES_PAINT = [
   "hsl(var(--chart-3))",
   "hsl(var(--chart-4))",
   "hsl(var(--chart-5))",
+  "hsl(var(--chart-6))",
 ] as const
 
 const AXIS = { fill: "hsl(var(--muted-foreground))", fontSize: 12 }

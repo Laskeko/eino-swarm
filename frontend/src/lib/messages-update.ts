@@ -1,8 +1,8 @@
 /** Desktop update states and actions, shared by both locale catalogs. */
 export const updateEN = {
-  "update.available": "Version {version} is available. Update?",
-  "update.later": "Not now",
-  "update.upgrade": "Update",
+  "update.available": "Upstream Zwai {version} is available. Installing it replaces the local FOFA One interface.",
+  "update.later": "Keep FOFA One",
+  "update.upgrade": "Install official Zwai",
   "update.checking": "Checking the latest version",
   "update.current": "This is the latest version",
   "update.restarting": "Installing the update. zwai will reopen.",
@@ -22,9 +22,9 @@ export const updateEN = {
 } as const
 
 export const updateZH: { [K in keyof typeof updateEN]: string } = {
-  "update.available": "有新版本 {version}，是否升级？",
-  "update.later": "暂不",
-  "update.upgrade": "升级",
+  "update.available": "Zwai 官方版 {version} 已发布。安装后将使用官方界面。",
+  "update.later": "保留 FOFA One",
+  "update.upgrade": "安装官方版",
   "update.checking": "正在检查最新版本",
   "update.current": "已是最新版本",
   "update.restarting": "正在安装更新，zwai 会重新打开。",

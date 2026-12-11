@@ -2,7 +2,7 @@
  *  through a CSS variable so dragging the border does not re-render
  *  the transcript on every pointer frame. */
 
-export const SIDEBAR_WIDTH_DEFAULT = 252
+export const SIDEBAR_WIDTH_DEFAULT = 260
 export const SIDEBAR_WIDTH_MIN = 240
 export const SIDEBAR_WIDTH_MAX = 480
 export const SIDEBAR_WIDTH_VAR = "--zwai-sidebar-width"

@@ -13,6 +13,7 @@ import { ComposerAttachments } from "@/components/app/composer-attachments"
 import { ComposerDropOverlay } from "@/components/app/composer-drop-overlay"
 import { ComposerImages } from "@/components/app/composer-images"
 import { ComposerQuotes } from "@/components/app/composer-quotes"
+import { WorkspaceScope } from "./workspace-scope"
 import { ComposerTools } from "@/components/app/composer-tools"
 import { DeliveryMenu } from "@/components/app/delivery-menu"
 import { ModelPicker } from "@/components/app/model-picker"
@@ -688,6 +689,7 @@ export function Composer({
               (armed || adding ? " min-h-36" : "")
             }
           >
+          <WorkspaceScope />
           {armed || adding ? <ComposerDropOverlay busy={adding} /> : null}
           {durable.session && durable.snapshot ? <ComposerDraftStatus session={durable.session} snapshot={durable.snapshot} disabled={readOnly || creatingThread} /> : null}
           {slashRejected ? (

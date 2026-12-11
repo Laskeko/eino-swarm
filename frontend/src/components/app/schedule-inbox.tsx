@@ -38,7 +38,13 @@ const FILTERS = [
 
 /** Wait list in the nav column. The editor lives in the task column so
  *  this scroll is not painted over the conversation. */
-export function ScheduleListPane() {
+export function useFullScheduleIndex() {
+  const fofa = useApp(state => state.palette === "fofa")
+  const editing = useScheduleInboxUI(state => Boolean(state.drawer))
+  return fofa && !editing
+}
+
+export function ScheduleListPane({ overview = false }: { overview?: boolean }) {
   const t = useT()
   const error = useApp((s) => s.error)
   const schedules = useApp((s) => s.schedules)
@@ -97,6 +103,7 @@ export function ScheduleListPane() {
   return (
     <div
       data-testid="schedule-list-pane"
+      data-schedule-overview={overview || undefined}
       className={hidden ? "hidden" : "flex min-h-0 min-w-0 flex-1 flex-col"}
     >
       <div className="flex shrink-0 items-center justify-between gap-1 px-(--sidebar-list-px) pb-1 pt-2">
@@ -231,6 +238,7 @@ export function ScheduleListPane() {
 /** Editor for the selected wait. Fills the task column; the list stays
  *  in the nav unless Expand hides it so a long instruction can use the width. */
 export function ScheduleDetail() {
+  const fullIndex = useFullScheduleIndex()
   const [creatingSchedule, setCreatingSchedule] = useState(false)
   const restoring = useApp((s) => s.meta?.startup === "restoring")
   const t = useT()
@@ -392,6 +400,7 @@ export function ScheduleDetail() {
     ) : null
 
   if (!drawer) {
+    if (fullIndex) return <ScheduleListPane overview />
     return (
       <div className="flex min-h-0 flex-1 items-center justify-center p-6">
         <p className="max-w-sm text-center text-sm text-muted-foreground">

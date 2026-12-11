@@ -15,6 +15,17 @@ function activePanel() {
 beforeEach(resetSettingsDialogFixture)
 
 describe("Settings dialog", () => {
+  it("reloads a failed settings read inside the open workbench", async () => {
+    vi.mocked(api.settings).mockRejectedValueOnce(new Error("Settings temporarily unavailable"))
+    renderDialog()
+    const retry = await screen.findByRole("button", { name: "Reload settings" })
+    expect(retry.closest('[role="alert"]')).toHaveTextContent("Settings temporarily unavailable")
+    fireEvent.click(retry)
+    await waitSettingsLoaded()
+    expect(screen.queryByRole("button", { name: "Reload settings" })).toBeNull()
+    expect(api.settings).toHaveBeenCalledTimes(2)
+  })
+
   it.each([
     ["signed out without a profile", undefined],
     ["signed in with a retained profile", { state: "ready", models: 1, profile: { presentation: "full" } }],

@@ -59,6 +59,7 @@
     --chart-3: 38 80% 42%;
     --chart-4: 252 40% 48%;
     --chart-5: 28 75% 42%;
+    --chart-6: 340 54% 44%;
 
     /* Files tree glyphs. Distinct enough to scan, quiet enough that a
        repository listing does not turn into a sticker sheet. */
@@ -191,6 +192,7 @@
     --chart-3: 40 75% 62%;
     --chart-4: 250 45% 72%;
     --chart-5: 32 70% 62%;
+    --chart-6: 340 64% 67%;
 
     --file-folder: 40 75% 62%;
     --file-code: 210 70% 68%;

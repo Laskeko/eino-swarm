@@ -99,7 +99,7 @@ export const zh: { [K in keyof typeof en]: string } = {
   "surface.web": "浏览器",
   "surface.tui": "终端",
 
-  "app.name": "zwai",
+  "app.name": "FOFA One",
   "sidebar.newConversation": "新对话",
   "sidebar.searchLabel": "搜索对话",
   "sidebar.settings": "设置",

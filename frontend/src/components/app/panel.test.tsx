@@ -559,11 +559,11 @@ describe("Side panel resize", () => {
     )
     const panel = container.querySelector("aside")
     const handle = screen.getByRole("separator", { name: "Resize the side panel" })
-    expect(panel).toHaveStyle({ width: "352px" })
+    expect(panel).toHaveStyle({ width: "320px" })
     fireEvent.keyDown(handle, { key: "ArrowLeft" })
-    expect(panel).toHaveStyle({ width: "376px" })
+    expect(panel).toHaveStyle({ width: "344px" })
     fireEvent.keyDown(handle, { key: "ArrowRight" })
-    expect(panel).toHaveStyle({ width: "352px" })
+    expect(panel).toHaveStyle({ width: "320px" })
   })
 
   // The strip is 8px over the transcript. A drag without killing selection

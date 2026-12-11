@@ -98,7 +98,7 @@ export const en = {
   "surface.web": "Browser",
   "surface.tui": "Terminal",
 
-  "app.name": "zwai",
+  "app.name": "FOFA One",
   "sidebar.newConversation": "New conversation",
   "sidebar.searchLabel": "Search conversations",
   "sidebar.settings": "Settings",

@@ -1,5 +1,10 @@
 import { FileText, Layers, Search } from "lucide-react"
 
+import mark from "@/assets/fofa-one/mark.png"
+import { useApp } from "@/store/app"
+import { HomeField } from "./home-field"
+import { ProjectHome } from "./project-home"
+import { useWorkspaceProject } from "./workspace-scope"
 import { chromeTypeClass } from "@/lib/chrome-type"
 import { cn } from "@/lib/utils"
 import { useDesktopAccount } from "@/lib/use-remote-status"
@@ -10,6 +15,8 @@ import { useT } from "@/lib/use-t"
  *  so the examples describe shapes of work rather than a canned prompt. */
 export function EmptyState({ onPick }: { onPick: (text: string) => void }) {
   const t = useT()
+  const fofa = useApp(s => s.palette === "fofa")
+  const { project } = useWorkspaceProject()
   const { status, unavailable } = useDesktopAccount()
   const login = status?.auth_mode === "account" ? status.login : undefined
   const name = !unavailable && login?.state === "authorized" ? remoteAccountName(login) : ""
@@ -36,11 +43,13 @@ export function EmptyState({ onPick }: { onPick: (text: string) => void }) {
 
   return (
     <section className="wb-welcome" aria-labelledby="welcome-title">
-      <div className="wb-intro wb-home-column">
+      {fofa && !project && <HomeField />}
+      {fofa && project ? <ProjectHome project={project} /> : <div className="wb-intro wb-home-column">
         <div className="wb-heading">
+          {fofa && <img className="fofa-home-mark" src={mark} alt="" />}
           <h1 id="welcome-title"><span className="home-title-gradient">{name ? t("empty.greeting", { name }) : t("empty.title")}</span></h1>
         </div>
-      </div>
+      </div>}
       <div className="wb-ideas wb-home-column">
         {ideas.map(({ icon: Icon, title, hint, text }) => (
           <button key={title} type="button" onClick={() => onPick(text)}

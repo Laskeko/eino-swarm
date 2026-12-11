@@ -6,6 +6,8 @@
 @import './styles/marquee.css';
 @import './styles/scroll-fade.css';
 @import './styles/palettes.css';
+@import './styles/fofa-one-tokens.css';
+@import './styles/fofa-one-workspace.css';
 
 @plugin 'tailwindcss-animate';
 

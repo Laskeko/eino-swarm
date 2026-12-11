@@ -68,10 +68,10 @@ export const defaultAppearance = (): Appearance => ({
  *  CJK faces ride along because the chrome is bilingual. */
 const FONT_STACKS: Record<FontPref, string> = {
   system:
-    'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif',
+    'var(--one-ui-font, ui-sans-serif), -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif',
   serif:
     'ui-serif, "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", Georgia, "Times New Roman", serif',
-  mono: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, "Sarasa Gothic SC", "Noto Sans Mono CJK SC", monospace',
+  mono: 'var(--one-code-font, ui-monospace), SFMono-Regular, "SF Mono", Menlo, "Sarasa Gothic SC", "Noto Sans Mono CJK SC", monospace',
 }
 
 const FONT_SIZES: Record<FontSizeToken, string> = {

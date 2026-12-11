@@ -104,6 +104,7 @@ describe("TranscriptChart", () => {
       "hsl(var(--chart-3))",
       "hsl(var(--chart-4))",
       "hsl(var(--chart-5))",
+      "hsl(var(--chart-6))",
     ])
     render(<TranscriptChart spec={spec()} />)
     const svg = screen.getByTestId("transcript-chart").querySelector("svg")?.innerHTML ?? ""

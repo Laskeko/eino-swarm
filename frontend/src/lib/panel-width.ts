@@ -4,7 +4,7 @@ import type { FileLocation } from "@/lib/types"
 /** Right-panel width persistence, dynamic viewport limits, and workbench
  *  responsive helpers. Mirrors the lightweight storage model of sidebar-width.ts. */
 
-export const PANEL_WIDTH_DEFAULT = 352
+export const PANEL_WIDTH_DEFAULT = 320
 export const PANEL_WIDTH_MIN = 280
 export const PANEL_WIDTH_MAX_CAP = 960
 export const PANEL_WIDTH_MAX_RATIO = 0.65

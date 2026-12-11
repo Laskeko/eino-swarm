@@ -139,13 +139,15 @@ for (const theme of ["light", "dark"] as const) {
     await expect(send).toBeDisabled()
     await expect(send).toHaveCSS("opacity", "1")
     await expect(glyph).toHaveCSS("color", ink)
-    await expect.poll(async () => {
-      const shadow = await box.evaluate(element => getComputedStyle(element).boxShadow)
+    const visibleShadows = () => box.evaluate(element => {
+      const shadow = getComputedStyle(element).boxShadow
       if (shadow === "none") return []
-      // Chromium serializes transparent Tailwind shadow layers as rgba().
-      const layers = shadow.split(/,(?![^()]*\))/)
-      return layers.filter(layer => !/rgba\([^)]*,\s*0\)/.test(layer))
-    }, { message: "FOFA input should have no visible shadow layers" }).toEqual([])
+      return shadow.split(/,(?![^()]*\))/).filter(layer => !/rgba\([^)]*,\s*0\)/.test(layer))
+    })
+    await page.getByTestId("dest-chats").focus()
+    await expect.poll(visibleShadows, { message: "Idle composer casts one soft shadow" }).toHaveLength(1)
+    await page.getByTestId("composer-input").focus()
+    await expect.poll(visibleShadows, { message: "Keyboard focus adds a separate visible ring" }).toHaveLength(2)
     // Returning from 1525 to 887 crosses COMPACT_WORKSPACE_MAX and animates the
     // sidebar to its rail; measure both rects in one layout pass once settled.
     await expect.poll(async () => {
@@ -323,7 +325,8 @@ test("FOFA user bubbles retain their surface in both themes", async ({ page }) =
   await expect(page.locator("html")).toHaveAttribute("data-palette", "fofa")
   await expect(bubble).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)")
   await expect(bubble).toHaveCSS("color", "rgb(255, 255, 255)")
-  await expect(bubble).toHaveCSS("border-left-width", "0px")
+  await expect(bubble).toHaveCSS("border-left-width", "3px")
+  await expect(bubble).toHaveCSS("border-left-color", "rgb(0, 229, 255)")
 
   await page.emulateMedia({ colorScheme: "light" })
   await expect(bubble).toHaveCSS("background-image", /linear-gradient.*linear-gradient/)

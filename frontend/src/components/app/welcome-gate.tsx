@@ -1,5 +1,6 @@
 import { useState } from "react"
 
+import mark from "@/assets/fofa-one/mark.png"
 import { Button } from "@/components/ui/button"
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,
@@ -24,6 +25,7 @@ export function WelcomeGate() {
 
 function LoginRequired() {
   const t = useT()
+  const fofa = useApp(s => s.palette === "fofa")
   return (
     <div
       className="absolute inset-0 z-30 flex items-center justify-center bg-background p-6"
@@ -36,7 +38,8 @@ function LoginRequired() {
         data-testid="login-required"
         className="grid w-full max-w-lg gap-4 rounded-lg border bg-background p-6 shadow-lg"
       >
-        <h2 id="login-required-title" className="text-lg font-semibold">{t("welcome.title")}</h2>
+        {fofa && <img className="fofa-home-mark" src={mark} alt="" />}
+        <h2 id="login-required-title" className="text-lg font-semibold">{t(fofa ? "welcome.fofaTitle" : "welcome.title")}</h2>
         <p className="text-(length:--chrome-font-size) text-muted-foreground">{t("welcome.desc")}</p>
         <AccountSignIn />
       </div>
@@ -46,6 +49,7 @@ function LoginRequired() {
 
 function WelcomeDialog() {
   const t = useT()
+  const fofa = useApp(s => s.palette === "fofa")
   const account = useApp((s) => s.meta?.account_models)
   const [saving, setSaving] = useState(false)
   const problem = accountModelsProblem(account)
@@ -63,7 +67,7 @@ function WelcomeDialog() {
     <Dialog open onOpenChange={(next) => { if (!next && !saving) answer() }}>
       <DialogContent data-testid="welcome-gate" className="max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{t("welcome.title")}</DialogTitle>
+          <DialogTitle>{t(fofa ? "welcome.fofaTitle" : "welcome.title")}</DialogTitle>
           <DialogDescription>{t("welcome.desc")}</DialogDescription>
         </DialogHeader>
         <AccountSignIn />

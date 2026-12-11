@@ -1,4 +1,4 @@
-import { MessageSquarePlus, Orbit, Search, SquarePen } from "lucide-react"
+import { MessageSquarePlus, Search, SquarePen } from "lucide-react"
 import { useMemo, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -9,7 +9,8 @@ import { SidebarSection } from "@/components/app/sidebar-section"
 import { SidebarThreadGroup } from "@/components/app/sidebar-thread-group"
 import { SidebarThreadRow } from "@/components/app/sidebar-thread-row"
 import { DestRail, useVisibleDest } from "@/components/app/dest-rail"
-import { ScheduleListPane } from "@/components/app/schedule-inbox"
+import { WorkspaceBrand } from "./workspace-brand"
+import { ScheduleListPane, useFullScheduleIndex } from "@/components/app/schedule-inbox"
 import {
   isProjectExpanded,
   readProjectExpanded,
@@ -30,6 +31,7 @@ import {
   paintSidebarWidth,
 } from "@/lib/sidebar-width"
 import type { Project, SkillInfo, Thread } from "@/lib/types"
+import { useApp } from "@/store/app"
 import { useT } from "@/lib/use-t"
 import { cn } from "@/lib/utils"
 
@@ -94,7 +96,10 @@ export function Sidebar({
   listOpen?: boolean
 }) {
   const t = useT()
+  const fofa = useApp(state => state.palette === "fofa")
+  const searchLabel = t(fofa ? "workspace.find" : "sidebar.searchLabel")
   const pane = useVisibleDest()
+  const scheduleIndex = useFullScheduleIndex()
   const currentId = pane === "projects" || pane === "chats" ? activeId : undefined
   const buckets = useMemo(() => sidebarBuckets(threads), [threads])
   const [startWidth] = useState(hydrateSidebarWidth)
@@ -155,16 +160,14 @@ export function Sidebar({
           max={SIDEBAR_WIDTH_MAX}
         />
       ) : null}
-      <div className="wb-brand" title={t("app.name")}>
-        <Orbit size={19} aria-hidden="true" /><span className={listOpen ? undefined : "sr-only"}>{t("app.name")}</span>
-      </div>
+      <WorkspaceBrand expanded={listOpen} />
       <div className="wb-new-row">
         <Button onClick={onNew} aria-label={t("sidebar.newConversation")} title={t("sidebar.newConversation")}
           variant="ghost" className="wb-new-chat">
           <SquarePen />{listOpen ? <span>{t("sidebar.newConversation")}</span> : null}
         </Button>
-        <Button aria-hidden={!listOpen || undefined} tabIndex={listOpen ? undefined : -1} disabled={!listOpen} onClick={onSearch} variant="ghost" className="wb-search" title={t("sidebar.searchLabel")}>
-          <Search /><span>{t("sidebar.searchLabel")}</span>
+        <Button aria-hidden={!listOpen || undefined} tabIndex={listOpen ? undefined : -1} disabled={!listOpen} onClick={onSearch} variant="ghost" className="wb-search" title={searchLabel}>
+          <Search /><span>{searchLabel}</span>
         </Button>
       </div>
       <DestRail
@@ -175,7 +178,7 @@ export function Sidebar({
       />
       {listOpen ? (
       <div className="wb-nav-content flex min-h-0 min-w-0 flex-1 flex-col">
-        {pane === "projects" ? (
+        {pane === "projects" || (pane === "scheduled" && scheduleIndex) ? (
           <>
             <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto px-(--sidebar-list-px) pb-3 pt-1">
               {buckets.pinned.length > 0 ? (
@@ -277,7 +280,7 @@ export function Sidebar({
             </div>
           </>
         ) : null}
-        {pane === "scheduled" ? <ScheduleListPane /> : null}
+        {pane === "scheduled" && !scheduleIndex ? <ScheduleListPane /> : null}
 
       </div>
       ) : null}

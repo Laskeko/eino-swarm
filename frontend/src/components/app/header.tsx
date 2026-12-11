@@ -1,6 +1,7 @@
 import { Folder, MessageSquare, PanelLeft, PanelRight, SquareTerminal, WifiOff } from "lucide-react"
 import { useEffect, useLayoutEffect, useState, type RefObject } from "react"
 
+import { HomeScopeTabs } from "./workspace-scope"
 import { AskMark } from "@/components/app/ask-mark"
 import { WaitMark } from "@/components/app/wait-mark"
 import { Badge } from "@/components/ui/badge"
@@ -89,6 +90,7 @@ export function Header({
       ? Math.max(0, now - new Date(status.started_at).getTime())
       : 0
   const title = scheduled ? t("schedule.inboxTitle") : thread?.title.trim()
+  const fofa = useApp(s => s.palette === "fofa")
   const listLabel = sidebarOpen
     ? t("header.hideConversations")
     : t("header.showConversations")
@@ -132,7 +134,7 @@ export function Header({
           >
             {title}
           </p> : null}
-          {!scheduled && project ? (
+          {fofa && !scheduled && !thread && !scopePending ? <HomeScopeTabs /> : !scheduled && project ? (
             <Tooltip>
               <TooltipTrigger asChild>
                 <span className={cn(chromeTypeClass, "wb-scope wb-scope-project")} data-testid="thread-project">

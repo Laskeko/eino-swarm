@@ -1,5 +1,15 @@
 export const welcomeEn = {
   "empty.title": "Hello, what would you like to work on?",
+  "workspace.find": "Find",
+  "workspace.device": "This computer",
+  "workspace.scopeInstructions": "Global instructions · project instructions take precedence",
+  "workspace.scopeData": "Current data directory",
+  "workspace.scopeDevice": "This computer",
+  "workspace.scopeEngine": "Current engine",
+  "workspace.chooseProject": "Choose a project",
+  "workspace.unbound": "No project",
+  "workspace.projectChat": "Project chat",
+  "workspace.search": "Search projects, conversations and schedules…",
   "empty.greeting": "Hello, {name}",
   "empty.research.title": "Research something broad",
   "empty.research.hint":
@@ -19,6 +29,16 @@ export const welcomeEn = {
 
 export const welcomeZh = {
   "empty.title": "你好，今天想做点什么？",
+  "workspace.find": "查找",
+  "workspace.device": "此计算机",
+  "workspace.scopeInstructions": "全局指令 · 项目指令优先",
+  "workspace.scopeData": "当前数据目录",
+  "workspace.scopeDevice": "此计算机",
+  "workspace.scopeEngine": "当前引擎",
+  "workspace.chooseProject": "选择项目",
+  "workspace.unbound": "未绑定项目",
+  "workspace.projectChat": "项目对话",
+  "workspace.search": "查找项目、对话和定时计划…",
   "empty.greeting": "你好，{name}",
   "empty.research.title": "从多角度调研",
   "empty.research.hint": "对比不同来源，整理成简报",
