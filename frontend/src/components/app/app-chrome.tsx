@@ -1,8 +1,9 @@
 import { AlertTriangle, X } from "lucide-react"
-import { type ReactNode, useCallback } from "react"
+import { type ReactNode, useCallback, useState } from "react"
 import { useShallow } from "zustand/react/shallow"
 
 import { AccountSignIn } from "@/components/app/account-sign-in"
+import { HomeFieldHost } from "@/components/app/home-field"
 import { Header, type SideChatToggle } from "@/components/app/header"
 import { Palette } from "@/components/app/palette"
 import { SettingsDialog } from "@/components/app/settings-dialog"
@@ -22,13 +23,15 @@ import { useTerminal } from "@/store/terminal"
  *  from reconciling it until the sheet closes. */
 export function SettingsIdleChrome({ children }: { children: ReactNode }) {
   const open = useSettingsSheet((s) => s.open)
+  const [surface, setSurface] = useState<HTMLDivElement | null>(null)
   return (
     <div
-      className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
+      ref={setSurface}
+      className="wb-workspace flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
       hidden={open}
       inert={open || undefined}
     >
-      {children}
+      <HomeFieldHost.Provider value={surface}>{children}</HomeFieldHost.Provider>
     </div>
   )
 }

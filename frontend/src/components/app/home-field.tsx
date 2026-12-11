@@ -1,8 +1,19 @@
-import { useEffect, useRef } from "react"
+import { createContext, useContext, useEffect, useRef } from "react"
+import { createPortal } from "react-dom"
+import { showLoginGate } from "@/lib/account-models"
+import { useApp } from "@/store/app"
 import fragment from "@/assets/fofa-one/home.frag?raw"
 
-/** The Stitch home field runs only while a visible welcome screen needs it. */
+export const HomeFieldHost = createContext<HTMLDivElement | null>(null)
+
+/** The welcome screen owns the field's lifetime. Its canvas also paints behind the title bar. */
 export function HomeField() {
+  const host = useContext(HomeFieldHost)
+  const loginRequired = useApp(s => showLoginGate(s.meta))
+  return host && !loginRequired ? createPortal(<HomeCanvas />, host) : null
+}
+
+function HomeCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const canvas = canvasRef.current

@@ -250,6 +250,10 @@ The desktop fork uses `frontend/src/styles/fofa-one-tokens.css` for the FOFA the
 Select the FOFA palette in Settings → General to see both appearances. Projects, conversations, schedule rows and account names come from the running app. The chart palette uses cyan, cobalt, sky blue, indigo and teal, with amber and coral for attention and risk. The Latin font files are bundled with their OFL notices so the desktop can render offline.
 
 
+### 首页
+
+直接对话首页的标题只显示原问候语，标题栏和正文共用一层背景。输入框下方以图标和短标签显示本机与项目。新草稿可选择已有项目，已创建的会话显示所属项目。
+
 ### 本地继续修改
 
 `python3 tools/build_fofa_one_macos.py` 使用当前分支构建 `bin/FOFA One UI.app`。通过 Finder 或 `open "bin/FOFA One UI.app"` 启动，应用使用单独的资料目录。首次启动沿用 Zwai 的账号和模型配置流程。

@@ -1,6 +1,5 @@
 import { FileText, Layers, Search } from "lucide-react"
 
-import mark from "@/assets/fofa-one/mark.png"
 import { useApp } from "@/store/app"
 import { HomeField } from "./home-field"
 import { ProjectHome } from "./project-home"
@@ -46,7 +45,6 @@ export function EmptyState({ onPick }: { onPick: (text: string) => void }) {
       {fofa && !project && <HomeField />}
       {fofa && project ? <ProjectHome project={project} /> : <div className="wb-intro wb-home-column">
         <div className="wb-heading">
-          {fofa && <img className="fofa-home-mark" src={mark} alt="" />}
           <h1 id="welcome-title"><span className="home-title-gradient">{name ? t("empty.greeting", { name }) : t("empty.title")}</span></h1>
         </div>
       </div>}

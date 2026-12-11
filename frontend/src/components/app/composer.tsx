@@ -689,7 +689,6 @@ export function Composer({
               (armed || adding ? " min-h-36" : "")
             }
           >
-          <WorkspaceScope />
           {armed || adding ? <ComposerDropOverlay busy={adding} /> : null}
           {durable.session && durable.snapshot ? <ComposerDraftStatus session={durable.session} snapshot={durable.snapshot} disabled={readOnly || creatingThread} /> : null}
           {slashRejected ? (
@@ -983,6 +982,7 @@ export function Composer({
         </div>
         </div>
         </div>
+        <WorkspaceScope />
       </div>
     </div>
   )

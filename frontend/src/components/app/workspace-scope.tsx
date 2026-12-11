@@ -24,24 +24,40 @@ export function WorkspaceScope() {
   const restoring = useApp(s => s.meta?.startup === "restoring")
   const select = useApp(s => s.selectProject)
   if (!enabled) return null
+  const label = project?.name ?? t("workspace.unbound")
+  const canChoose = !activeId && projects.length > 0
   return (
-    <div className="fofa-scope-tray">
-      <span><Monitor aria-hidden size={14} />{t("workspace.device")}</span>
-      <div className="fofa-scope-choice">
-        <FolderOpen aria-hidden size={14} />
-        {!activeId && projects.length > 0 ? <>
-          <select aria-label={t("workspace.chooseProject")} value={project?.id ?? ""} disabled={restoring}
-            onChange={event => void select(event.target.value || undefined)}>
-            <option value="">{t("workspace.unbound")}</option>
-            {projects.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
-          </select>
-          <ChevronDown aria-hidden size={12} />
-        </> : <span title={project?.resolved_workdir}>{project?.name ?? t("workspace.unbound")}</span>}
-      </div>
+    <div className="fofa-composer-context">
+      <span className="fofa-context-device"><Monitor aria-hidden size={14} />{t("workspace.device")}</span>
+      {canChoose ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button type="button" className="fofa-context-project" disabled={restoring}
+              aria-label={`${t("workspace.chooseProject")} · ${label}`}>
+              <FolderOpen aria-hidden size={14} />
+              <span>{project?.name ?? t("workspace.chooseProject")}</span>
+              <ChevronDown aria-hidden size={12} />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="fofa-context-menu" aria-label={t("workspace.chooseProject")}>
+            <DropdownMenuRadioGroup value={project?.id ?? ""} onValueChange={id => void select(id || undefined)}>
+              <DropdownMenuRadioItem value="">{t("workspace.unbound")}</DropdownMenuRadioItem>
+              {projects.map(item => (
+                <DropdownMenuRadioItem key={item.id} value={item.id}>
+                  <span className="truncate" title={item.name}>{item.name}</span>
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : (
+        <span className="fofa-context-project" title={project?.resolved_workdir ?? label}>
+          <FolderOpen aria-hidden size={14} /><span>{label}</span>
+        </span>
+      )}
     </div>
   )
 }
-
 
 /** Both controls change the scope of an unsent home draft. */
 export function HomeScopeTabs() {

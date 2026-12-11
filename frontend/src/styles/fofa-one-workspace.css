@@ -21,11 +21,18 @@ html[data-palette=fofa] .wb-scope {
 }
 html[data-palette=fofa] .fofa-build-version { color: hsl(var(--accent-text)); }
 html[data-palette=fofa] .wb-conversation-surface { background: hsl(var(--background)); }
-html[data-palette=fofa] [data-composer-stage]:has(.wb-welcome) {
+/* A single field spans the title bar and conversation, including when WebGL is unavailable. */
+html[data-palette=fofa] [data-composer-stage]:has(.wb-welcome), .wb-workspace:has(> .fofa-home-field) {
   isolation: isolate;
   background: radial-gradient(ellipse at 65% 48%, hsl(var(--brand-from) / .12), transparent 76%), hsl(var(--background));
 }
-.fofa-home-field { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.wb-workspace:has(> .fofa-home-field) { position: relative; }
+.wb-workspace:has(> .fofa-home-field) [data-workspace-sidebar] { background: hsl(var(--sidebar)); }
+html[data-palette=fofa] .wb-workspace:has(> .fofa-home-field) :is(.wb-titlebar, .wb-columns, .wb-conversation-surface, [data-composer-stage]:has(.wb-welcome)) {
+  background: transparent;
+}
+.wb-workspace:has(> .fofa-home-field) .wb-titlebar { border-bottom-color: transparent; }
+.fofa-home-field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
 .fofa-home-field[data-ready=true] { opacity: 1; }
 html[data-palette=fofa] .wb-intro, html[data-palette=fofa] .wb-ideas { position: relative; z-index: 1; }
 html[data-palette=fofa] .wb-heading { display: grid; justify-items: center; gap: 12px; }
@@ -55,21 +62,21 @@ html[data-palette=fofa].dark [data-composer-box] { --one-rim-lead: var(--brand-t
 html[data-palette=fofa] [data-composer-box]:focus-within {
   box-shadow: var(--one-shadow), 0 0 0 2px hsl(var(--ring) / .22);
 }
-.fofa-scope-tray { display: none; }
-[data-composer-stage]:has(.wb-welcome) .fofa-scope-tray {
-  display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 38px;
-  padding: 6px var(--one-pad); border-bottom: 1px solid var(--one-seam);
-  color: hsl(var(--muted-foreground)); font: 500 12px/18px var(--font-sans);
+.fofa-composer-context { display: none; }
+[data-composer-stage]:has(.wb-welcome) .fofa-composer-context {
+  display: flex; align-items: center; gap: 10px; min-width: 0; margin: 6px 6px 0;
+  color: hsl(var(--content-foreground)); font: 500 var(--chrome-font-size)/1.45 var(--font-sans);
 }
-.fofa-scope-tray > span, .fofa-scope-choice { display: flex; align-items: center; gap: 6px; }
-.fofa-scope-tray > span { flex: none; }
-.fofa-scope-choice { min-width: 0; border-inline-start: 1px solid var(--one-seam); padding-inline-start: 12px; }
-.fofa-scope-choice > svg { flex: none; color: hsl(var(--accent-text)); }
-.fofa-scope-choice select, .fofa-scope-choice > span {
-  max-width: 100%; min-width: 0; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; color: hsl(var(--foreground));
+.fofa-context-device, .fofa-context-project {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 28px; min-width: 0;
 }
-.fofa-scope-choice select { appearance: none; background: transparent; cursor: pointer; }
-.fofa-scope-choice select option { color: hsl(var(--foreground)); background: hsl(var(--popover)); }
+.fofa-context-device { flex: none; }
+.fofa-composer-context svg { flex: none; opacity: .85; }
+.fofa-context-project > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button.fofa-context-project { margin-inline: -5px; padding-inline: 5px; border-radius: 6px; }
+button.fofa-context-project:is(:hover,[data-state=open]) { background: hsl(var(--foreground) / .08); }
+button.fofa-context-project:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 1px; }
+.fofa-context-menu { max-width: min(22rem, calc(100vw - 24px)); max-height: min(18rem, var(--radix-dropdown-menu-content-available-height)); overflow-y: auto; }
 html[data-palette=fofa] .wb-idea { border: 1px solid var(--one-seam); border-radius: 999px; padding: 4px 12px; background: var(--one-glass); color: hsl(var(--content-foreground)); }
 html[data-palette=fofa] .wb-idea:hover { background: hsl(var(--card)); color: hsl(var(--accent-text)); }
 html[data-palette=fofa] .composer-toolbar { column-gap: 4px; }
